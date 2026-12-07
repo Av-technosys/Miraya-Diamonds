@@ -21,10 +21,10 @@ import {
 import { useWishlist } from "@/lib/use-wishlist";
 import { ProductEnquiryForm } from "./product-enquiry-form";
 import { Container } from "@/components/common/container";
-import { getInitialProductSelection, goldColourLabel, formatCataloguePrice } from "@/lib/product-catalog";
+import { getInitialProductSelection, goldColourLabel } from "@/lib/product-catalog";
 import type { PublicCollectionProduct } from "@/lib/actions/products";
 import type { getProductBySlugOrSku } from "@/lib/actions/products";
-import { calculateProductPrice, findMatchingVariant, formatProductPrice } from "@/lib/product-pricing";
+import { findMatchingVariant } from "@/lib/product-pricing";
 import styles from "./product-detail-page.module.css";
 
 type ProductDetails = NonNullable<Awaited<ReturnType<typeof getProductBySlugOrSku>>>;
@@ -119,8 +119,6 @@ function ProductHero({ product }: { product: ProductDetails }) {
   }
   const gallery = selectedVariant?.gallery.length ? selectedVariant.gallery : product.gallery;
   const activeSource = gallery[activeImage] || gallery[0] || "";
-  const pricing = calculateProductPrice(product, carat || null, selectedVariant?.price);
-  const displayedPrice = product.variants.length && !selectedVariant ? null : pricing.amount;
   const highlights = [
     { label: "Diamond Weight", value: product.totalDiamondWeight === null ? null : `${product.totalDiamondWeight} ct` },
     { label: "Gross Weight", value: product.grossWeight === null ? null : `${product.grossWeight} g` },
@@ -254,18 +252,7 @@ function ProductHero({ product }: { product: ProductDetails }) {
           {product.variants.length > 1 && <label className="mt-4 block text-xs font-medium text-neutral-600">Variant<select value={selectedVariant?.id || ""} onChange={(event) => chooseVariant(event.target.value)} className="mt-2 block min-h-11 w-full rounded-md border border-[#dce3d9] bg-white px-3 text-sm text-[#214E34] outline-none focus:border-[#214E34]"><option value="" disabled>Select a saved variant</option>{product.variants.map((variant) => <option key={variant.id} value={variant.id}>{variant.name} · {variant.sku}</option>)}</select></label>}
           {selectedVariant && product.variants.length === 1 && <p className="mt-3 text-xs text-neutral-600">{selectedVariant.name} · SKU {selectedVariant.sku}</p>}
           {availability && <p className="mt-2 text-xs font-medium text-[#214E34]" aria-live="polite">{availability}</p>}
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <p className="text-[27px] font-semibold text-[#214E34]">{formatProductPrice(displayedPrice)}</p>
-          </div>
-          {displayedPrice !== null && !pricing.manual && <details className="mt-3 rounded-md border border-[#e4e8df] p-3 text-xs">
-            <summary className="cursor-pointer font-medium text-[#214E34]">Price breakdown</summary>
-            <dl className="mt-3 space-y-2 text-neutral-600">
-              {pricing.goldPrice !== null && <div className="flex flex-wrap justify-between gap-2"><dt>Gold ({pricing.goldWeight.toLocaleString("en-IN", { maximumFractionDigits: 3 })} g · {carat})</dt><dd>{formatProductPrice(pricing.goldPrice)}</dd></div>}
-              {pricing.diamondPrice > 0 && <div className="flex justify-between gap-2"><dt>Diamond price</dt><dd>{formatProductPrice(pricing.diamondPrice)}</dd></div>}
-              {pricing.makingCharge > 0 && <div className="flex justify-between gap-2"><dt>Making charge</dt><dd>{formatProductPrice(pricing.makingCharge)}</dd></div>}
-            </dl>
-          </details>}
-          <p className="mt-1 text-xs leading-5 text-neutral-600">{displayedPrice === null ? "Contact us for current pricing and availability." : "Confirm final pricing, taxes and delivery charges with our team."}</p>
+
 
           {metalOptions.length > 0 && <><p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#4a4a4a]">Gold colour</p>
           <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -388,7 +375,7 @@ function LegacyAndSuite({ products }: { products: PublicCollectionProduct[] }) {
                   {item.image ? <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 230px" className="h-full w-full object-fill" /> : <span className="absolute inset-0 grid place-items-center text-xs text-neutral-500">Image unavailable</span>}
                 </Link>
                 <div className="px-1 pb-1 pt-2">
-                  <p className="text-xs font-semibold leading-tight sm:text-sm">{formatCataloguePrice(item)}</p>
+                  {item.goldPurities.length > 0 && <p className="text-xs font-semibold leading-tight sm:text-sm">{item.goldPurities.join(" / ")}</p>}
                   <p className="mt-0.5 truncate text-[11px] leading-tight text-neutral-600 sm:text-xs" title={item.name}>{item.name}</p>
                   <div className="mt-3 flex gap-1">
                     <button type="button" onClick={() => {
