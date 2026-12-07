@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Heart } from "lucide-react";
 import type { PublicCollectionProduct } from "@/lib/actions/products";
-import { formatCataloguePrice } from "@/lib/product-catalog";
 import { CustomizationDialog } from "@/components/pdp/customization-dialog";
 
 export function ProductCard({ item, saved, onToggle }: { item: PublicCollectionProduct; saved: boolean; onToggle: () => void }) {
@@ -19,7 +18,7 @@ export function ProductCard({ item, saved, onToggle }: { item: PublicCollectionP
       </button>
       <div className="px-1 pb-1 pt-2">
         <p className="truncate text-[11px] leading-tight text-neutral-600 sm:text-xs lg:text-sm lg:font-semibold lg:text-[#363636]" title={item.name}>{item.name}</p>
-        <p className="mt-1 text-xs font-semibold leading-tight sm:text-sm lg:hidden">{formatCataloguePrice(item)}</p>
+        {item.goldPurities.length > 0 && <p className="mt-1 text-xs font-semibold leading-tight sm:text-sm">{item.goldPurities.join(" / ")}</p>}
         <div className="relative z-20 mt-3 flex gap-1">
           <CustomizationDialog productSku={item.sku} triggerLabel="Enquire Now" showTriggerIcon={false} animateTrigger animateOnCardHover curtainClassName="bg-white text-[#214E34] lg:justify-between lg:px-4" trailingIcon={<ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" className="relative z-10 hidden shrink-0 lg:block" />} triggerClassName="group/enquire relative isolate flex h-8 min-w-0 flex-1 items-center justify-center gap-1.5 overflow-hidden rounded-full border border-[#214E34] bg-[linear-gradient(90deg,#214E34_0%,rgba(33,78,52,0.7)_100%)] px-1 text-[11px] font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#214E34] sm:h-7 sm:text-[10px] lg:h-10 lg:justify-between lg:rounded-full lg:border-[#214E34] lg:px-4 lg:text-xs lg:font-semibold lg:tracking-[0.02em]" />
           <button type="button" onClick={() => onToggle()} aria-label={`${saved ? "Remove" : "Add"} ${item.name} ${saved ? "from" : "to"} wishlist`} aria-pressed={saved} className="grid size-8 shrink-0 place-items-center rounded-full border border-[#214E34] text-[#214E34] hover:bg-[#F7FFF7] sm:size-7 lg:hidden">
