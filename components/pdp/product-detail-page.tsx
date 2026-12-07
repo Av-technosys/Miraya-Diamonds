@@ -375,8 +375,8 @@ function LegacyAndSuite({ products }: { products: PublicCollectionProduct[] }) {
                   {item.image ? <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 230px" className="h-full w-full object-fill" /> : <span className="absolute inset-0 grid place-items-center text-xs text-neutral-500">Image unavailable</span>}
                 </Link>
                 <div className="px-1 pb-1 pt-2">
-                  {item.goldPurities.length > 0 && <p className="text-xs font-semibold leading-tight sm:text-sm">{item.goldPurities.join(" / ")}</p>}
-                  <p className="mt-0.5 truncate text-[11px] leading-tight text-neutral-600 sm:text-xs" title={item.name}>{item.name}</p>
+                  <p className="line-clamp-2 break-words text-xs font-semibold leading-tight sm:text-sm" title={item.name}>{item.name}</p>
+                  {item.goldPurities.length > 0 && <p className="mt-1 text-[11px] leading-tight text-neutral-600 sm:text-xs">{item.goldPurities.join(" / ")}</p>}
                   <div className="mt-3 flex gap-1">
                     <button type="button" onClick={() => {
                       if (bagItems.includes(item.image)) return;

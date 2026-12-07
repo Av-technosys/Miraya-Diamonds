@@ -12,7 +12,7 @@ export function getProductSlug(product: { name: string; sku: string }) {
 export function getProductOptions(product: { goldColours: string[]; goldPurities: string[]; diamondGrades: string[]; sizes: string[] }, variants: PricingVariant[]) {
   return {
     goldColours: uniqueValues([...product.goldColours, ...variants.map((variant) => variant.metalColour)]),
-    goldPurities: uniqueValues([...product.goldPurities, ...variants.map((variant) => variant.goldPurity)]),
+    goldPurities: uniqueValues([...product.goldPurities, ...variants.map((variant) => variant.goldPurity)]).sort((a, b) => a.localeCompare(b, "en", { numeric: true })),
     diamondGrades: uniqueValues([...product.diamondGrades, ...variants.map((variant) => variant.diamondGrade)]),
     sizes: uniqueValues([...product.sizes, ...variants.map((variant) => variant.size)]),
   };

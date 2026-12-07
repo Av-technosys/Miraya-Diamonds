@@ -56,8 +56,8 @@ function RoundArrow({ direction, onClick, label }: { direction: "left" | "right"
 function ProductTile({ item }: { item: PublicCollectionProduct }) {
   return <Link href={`/collection/${encodeURIComponent(item.slug)}`} className="group block min-w-0 text-left">
     <div className="relative aspect-square overflow-hidden rounded-lg border-2 border-white bg-[#f8f8f8]">{item.image ? <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 44vw, (max-width: 1024px) 28vw, 220px" className="h-full w-full object-fill" /> : <span className="absolute inset-0 grid place-items-center text-xs text-neutral-500">Image unavailable</span>}</div>
-    {item.goldPurities.length > 0 && <p className="mt-2 text-xs font-semibold text-[#373737] sm:text-sm">{item.goldPurities.join(" / ")}</p>}
-    <p className="truncate text-[11px] text-[#777] sm:text-xs">{item.name}</p>
+    <p className="mt-2 line-clamp-2 break-words text-xs font-semibold text-[#373737] sm:text-sm" title={item.name}>{item.name}</p>
+    {item.goldPurities.length > 0 && <p className="mt-1 text-[11px] text-[#777] sm:text-xs">{item.goldPurities.join(" / ")}</p>}
   </Link>;
 }
 
@@ -102,8 +102,8 @@ export function HomePage({ products }: { products: PublicCollectionProduct[] }) 
         <div className="flex min-w-0 flex-col bg-white">
           <div className="min-h-0 flex-1 bg-white pt-5 sm:bg-[linear-gradient(180deg,#a8baac_0%,#bbcebe_42%,#f4f8f4_88%,#fff_100%)] sm:pt-3"><div ref={newArrivalsRef} className="flex min-w-0 gap-4 overflow-x-auto scroll-smooth px-2.5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-3 sm:px-3">{!newArrivalItems.length && <p className="w-full px-4 py-8 text-center text-sm text-neutral-600">No new products are available yet.</p>}{newArrivalItems.map((item) => <Link key={item.id} href={`/collection/${encodeURIComponent(item.slug)}`} className="group w-[38%] shrink-0 sm:w-[30%] lg:w-[24%]">
             <div className="relative aspect-square overflow-hidden rounded-md border border-[#214E34]/80 bg-[#f8f8f8] sm:rounded-lg sm:border-white sm:bg-white">{item.image ? <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 38vw, (max-width: 1024px) 30vw, 210px" className="h-full w-full object-fill" /> : <span className="absolute inset-0 grid place-items-center text-xs text-neutral-500">Image unavailable</span>}</div>
-            {item.goldPurities.length > 0 && <p className="mt-2 whitespace-nowrap text-xs font-semibold text-[#333] sm:text-sm">{item.goldPurities.join(" / ")}</p>}
-            <p className="truncate text-[11px] text-[#666]">{item.name}</p>
+            <p className="mt-2 line-clamp-2 break-words text-xs font-semibold text-[#333] sm:text-sm" title={item.name}>{item.name}</p>
+            {item.goldPurities.length > 0 && <p className="mt-1 whitespace-nowrap text-[11px] text-[#666]">{item.goldPurities.join(" / ")}</p>}
           </Link>)}</div></div>
           <div className="flex items-center justify-end gap-3 bg-white px-5 pb-4 pt-3 sm:justify-between"><div className="hidden gap-4 sm:flex"><RoundArrow direction="left" label="Previous new arrival" onClick={() => newArrivalsRef.current?.scrollBy({ left: -newArrivalsRef.current.clientWidth * 0.3, behavior: "smooth" })} /><RoundArrow direction="right" label="Next new arrival" onClick={() => newArrivalsRef.current?.scrollBy({ left: newArrivalsRef.current.clientWidth * 0.3, behavior: "smooth" })} /></div><Link href="/collection?collection=New+Arrivals" className="rounded-md bg-[#214E34] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#173d28]"><span className="sm:hidden">Shop Now</span><span className="hidden sm:inline">View All</span></Link></div>
         </div>
